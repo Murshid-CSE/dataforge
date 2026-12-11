@@ -1,10 +1,10 @@
-const { chromium } = require('playwright');
-const fs = require('fs');
-const path = require('path');
+import { chromium } from 'playwright';
+import fs from 'node:fs';
+import path from 'node:path';
 
 const EDGE_PATH = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
 const BASE_URL = 'http://localhost:3000';
-const SCREENSHOT_DIR = path.resolve(__dirname, '../public/qa');
+const SCREENSHOT_DIR = path.resolve(import.meta.dirname, '../public/qa');
 
 if (!fs.existsSync(SCREENSHOT_DIR)) {
   fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
@@ -334,7 +334,7 @@ async function runQA() {
   console.log('====================================================');
 
   fs.writeFileSync(
-    path.resolve(__dirname, '../public/qa/qa_results.json'),
+    path.resolve(import.meta.dirname, '../public/qa/qa_results.json'),
     JSON.stringify(results, null, 2),
     'utf-8'
   );

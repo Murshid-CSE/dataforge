@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
+import dynamic from 'next/dynamic';
 import {
-  ResponsiveContainer,
   LineChart,
   Line,
   XAxis,
@@ -13,6 +13,11 @@ import {
   Legend,
 } from 'recharts';
 import type { SweepPoint } from '@/lib/experiments';
+
+const ResponsiveContainer = dynamic(
+  () => import('recharts').then(module => module.ResponsiveContainer),
+  { ssr: false, loading: () => <span>Loading error chart...</span> }
+);
 
 export interface ErrorChartProps {
   data: SweepPoint[];
@@ -64,12 +69,7 @@ export function ErrorChart({
   rho,
   rule,
 }: ErrorChartProps) {
-  const [isMounted, setIsMounted] = useState(false);
   const [metricView, setMetricView] = useState<'error' | 'both'>('error');
-
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
 
   return (
     <div className="bg-surface rounded-lg border border-border p-4 sm:p-5">
@@ -111,7 +111,6 @@ export function ErrorChart({
       </div>
 
       <div className="w-full h-[300px] bg-transparent">
-        {isMounted ? (
           <ResponsiveContainer width="100%" height={300}>
             <LineChart
               data={data}
@@ -233,11 +232,6 @@ export function ErrorChart({
               )}
             </LineChart>
           </ResponsiveContainer>
-        ) : (
-          <div className="w-full h-full flex items-center justify-center text-xs text-muted">
-            Loading error chart...
-          </div>
-        )}
       </div>
 
       <div className="mt-3 pt-2 border-t border-border/60 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs text-muted">

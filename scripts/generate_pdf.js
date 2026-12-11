@@ -1,7 +1,7 @@
-const fs = require('fs');
-const path = require('path');
-const { execSync } = require('child_process');
-const katex = require('katex');
+import fs from 'node:fs';
+import path from 'node:path';
+import { execSync } from 'node:child_process';
+import katex from 'katex';
 
 function renderMath(tex, displayMode = false) {
   return katex.renderToString(tex, {
@@ -187,7 +187,7 @@ const htmlContent = `<!DOCTYPE html>
       line-height: 1.2;
     }
   </style>
-  <link rel="stylesheet" href="file:///${path.resolve(__dirname, '../node_modules/katex/dist/katex.min.css').replace(/\\\\/g, '/')}">
+  <link rel="stylesheet" href="file:///${path.resolve(import.meta.dirname, '../node_modules/katex/dist/katex.min.css').replace(/\\\\/g, '/')}">
 </head>
 <body>
 
@@ -412,7 +412,7 @@ const htmlContent = `<!DOCTYPE html>
 </body>
 </html>`;
 
-const outputPath = path.resolve(__dirname, '../public/concept_summary.html');
+const outputPath = path.resolve(import.meta.dirname, '../public/concept_summary.html');
 fs.writeFileSync(outputPath, htmlContent, 'utf-8');
 console.log('Generated concept summary HTML at:', outputPath);
 
@@ -430,7 +430,7 @@ console.log('Total document word count:', words.length);
 
 // Generate PDF via Microsoft Edge Headless
 const edgePath = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
-const pdfOutputPath = path.resolve(__dirname, '../Memory_Under_Pressure_Concept_Summary.pdf');
+const pdfOutputPath = path.resolve(import.meta.dirname, '../Memory_Under_Pressure_Concept_Summary.pdf');
 const htmlUri = 'file:///' + outputPath.replace(/\\/g, '/');
 
 const edgeCmd = `"${edgePath}" --headless --disable-gpu --run-all-compositor-stages-before-draw --no-pdf-header-footer --print-to-pdf="${pdfOutputPath}" "${htmlUri}"`;
