@@ -91,14 +91,30 @@ export interface ExperimentState {
 const DEFAULT_SEED = 42;
 const SWEEP_MAX_N = 64;
 
-export function useExperiment(): ExperimentState {
-  const [seed, setSeed] = useState(DEFAULT_SEED);
-  const [d, setDState] = useState(16);
-  const [N, setNState] = useState(4);
-  const [rho, setRhoState] = useState(0);
-  const [rule, setRuleState] = useState<UpdateRule>('hebbian');
-  const [selectedQueryIndex, setSelectedQueryIndex] = useState(0);
-  const [activePreset, setActivePreset] = useState<string | null>('A');
+export function parseExperiment(params: URLSearchParams) {
+  if (params.get('experiment') !== '1') return null;
+    const numeric = (name: string) => {
+      const raw = params.get(name);
+      return raw?.trim() ? Number(raw) : NaN;
+    };
+    const [dimension, count, overlap, initialSeed, query] =
+      ['d', 'N', 'rho', 'seed', 'query'].map(numeric);
+    const initialRule = params.get('rule');
+    if (![4, 8, 16, 32].includes(dimension) || !Number.isInteger(count)
+      || count < 1 || count > 64 || !(overlap >= 0 && overlap <= 0.9)
+      || !Number.isSafeInteger(initialSeed) || !Number.isInteger(query)
+      || query < 0 || query >= count || (initialRule !== 'delta' && initialRule !== 'hebbian')) return null;
+    return { dimension, count, overlap, initialSeed, query, initialRule } as const;
+}
+
+export function useExperiment(initial: ReturnType<typeof parseExperiment> = null): ExperimentState {
+  const [seed, setSeed] = useState(initial?.initialSeed ?? DEFAULT_SEED);
+  const [d, setDState] = useState(initial?.dimension ?? 16);
+  const [N, setNState] = useState(initial?.count ?? 4);
+  const [rho, setRhoState] = useState(initial?.overlap ?? 0);
+  const [rule, setRuleState] = useState<UpdateRule>(initial?.initialRule ?? 'hebbian');
+  const [selectedQueryIndex, setSelectedQueryIndex] = useState(initial?.query ?? 0);
+  const [activePreset, setActivePreset] = useState<string | null>(initial ? null : 'A');
 
   // Clamp selectedQueryIndex when N changes
   const clampedQueryIndex = Math.min(selectedQueryIndex, Math.max(0, N - 1));

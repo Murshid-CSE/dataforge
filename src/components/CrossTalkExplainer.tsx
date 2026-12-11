@@ -28,12 +28,13 @@ export function CrossTalkExplainer({
 }: CrossTalkExplainerProps) {
   const isHebbian = rule.toLowerCase() === 'hebbian';
 
+  const terms = decomposition?.crossTalkTerms;
   const topContributors = React.useMemo(() => {
-    if (!decomposition?.crossTalkTerms) return [];
-    return [...decomposition.crossTalkTerms]
+    if (!terms) return [];
+    return [...terms]
       .sort((a, b) => Math.abs(b.overlap) - Math.abs(a.overlap))
       .slice(0, 5);
-  }, [decomposition?.crossTalkTerms]);
+  }, [terms]);
 
   const targetSlice = formatVectorSlice(decomposition?.targetContribution);
   const crossTalkSlice = formatVectorSlice(decomposition?.totalCrossTalk);
