@@ -4,6 +4,10 @@
 
 Select a memory preset, compare the two update rules, then download the sweep CSV to reproduce the retrieval scores.
 
+[Open a saved experiment](https://murshid-cse.github.io/dataforge/?experiment=1&seed=73&d=8&N=12&rho=0.7&rule=delta&query=3). The link restores the seed, dimension, association count, overlap, update rule and selected query. A fresh browser session reproduced the same 64-row sweep CSV.
+
+Across seeds 1 through 10, at dimension 32, 32 stored associations, overlap 0.7 and delta learning rate 1, mean per-coordinate retrieval error (MSE) was **0.48019 with Hebbian updates and 0.03835 with delta updates**. This measures retrieval of stored synthetic vectors. [Inspect the per-seed results](docs/retrieval-experiment.csv).
+
 ### Stress-Test Bounded AI Memory Before You Ship It
 **Scientific Subtitle**: *Memory Under Pressure: How Fixed-State Associative Memory Trades Memory Growth for Interference*
 
