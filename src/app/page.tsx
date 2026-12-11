@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useState } from 'react';
-import { useExperiment } from '@/hooks/useExperiment';
+import React, { Suspense, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
+import { parseExperiment, useExperiment } from '@/hooks/useExperiment';
 import { ClaimHeader } from '@/components/ClaimHeader';
 import { PresetBar } from '@/components/PresetBar';
 import { ControlPanel } from '@/components/ControlPanel';
@@ -20,6 +21,15 @@ import { ScenarioMode } from '@/components/ScenarioMode';
 export type LabTab = 'playground' | 'scenarios' | 'math' | 'bdh' | 'sources';
 
 export default function Home() {
+  return <Suspense fallback={<main>Loading experiment…</main>}><ExperimentFromUrl /></Suspense>;
+}
+
+function ExperimentFromUrl() {
+  const search = useSearchParams().toString();
+  return <Lab key={search} search={search} />;
+}
+
+function Lab({ search }: { search: string }) {
   const [activeTab, setActiveTab] = useState<LabTab>('playground');
   const [activeMode, setActiveMode] = useState<'explore' | 'stress-test'>('explore');
   const [viewMode, setViewMode] = useState<'story' | 'expert'>('story');
@@ -43,7 +53,7 @@ export default function Home() {
     setSelectedQueryIndex,
     setSeed,
     applyPreset,
-  } = useExperiment();
+  } = useExperiment(parseExperiment(new URLSearchParams(search)));
 
   const currentQueryDetail =
     result.queryDetails[selectedQueryIndex] ?? result.queryDetails[0];
@@ -132,6 +142,12 @@ export default function Home() {
               </span>
             </div>
 
+            <a
+              href={`?experiment=1&seed=${seed}&d=${d}&N=${N}&rho=${rho}&rule=${rule}&query=${selectedQueryIndex}`}
+              className="rounded-lg border border-border px-2.5 py-1 hover:border-accent"
+            >
+              Shareable experiment link
+            </a>
             <a
               download={`memory-sweep-${rule}-seed-${seed}.csv`}
               href={`data:text/csv;charset=utf-8,${encodeURIComponent([
