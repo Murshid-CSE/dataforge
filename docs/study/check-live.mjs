@@ -1,5 +1,5 @@
-const { chromium } = require('playwright');
-const assert = require('node:assert/strict');
+import { chromium } from 'playwright';
+import assert from 'node:assert/strict';
 
 async function checkDeployment() {
   const browser = await chromium.launch({ channel: 'msedge', headless: true });
@@ -7,7 +7,7 @@ async function checkDeployment() {
     const page = await browser.newPage();
     page.setDefaultTimeout(60000);
     const base='https://murshid-cse.github.io/dataforge/';
-    let path='?experiment=1&seed=73&d=8&N=12&rho=0.7&rule=delta&query=3';
+    const path='?experiment=1&seed=73&d=8&N=12&rho=0.7&rule=delta&query=3';
     await page.goto(base+path);
     const share=page.getByRole('link',{name:'Shareable experiment link'});
     assert.equal(await share.getAttribute('href'),path);

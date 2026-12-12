@@ -12,4 +12,4 @@
 
 ## Browser release check
 
-This check opens a saved experiment and compares its CSV in two browser contexts. Use Node.js, Microsoft Edge and Playwright. From the repository root run `npm ci`, then `node docs/study/check-live.cjs`.
+This check opens a saved experiment and compares its CSV in two browser contexts. Use Node.js, Microsoft Edge and Playwright. From the repository root run `npm ci`, then `node docs/study/check-live.mjs`.
