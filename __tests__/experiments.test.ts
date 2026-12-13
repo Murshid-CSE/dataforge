@@ -117,3 +117,37 @@ describe('runErrorVsNSweep', () => {
     }
   });
 });
+
+describe('CSV and single-run agreement', () => {
+  for (const rule of ['hebbian', 'delta'] as const) {
+    it(`reproduces every ${rule} sweep row with nested samples`, () => {
+      const sweep = runErrorVsNSweep(73, 8, 0.7, rule, 64);
+      expect(runErrorVsNSweep(73, 8, 0.7, rule, 12)).toEqual(sweep.slice(0, 12));
+      const config = { seed: 73, d: 8, rho: 0.7, rule };
+      const full = runExperiment({ ...config, N: 64 });
+      for (const point of sweep) {
+        const { keys, values, aggregate } = runExperiment({ ...config, N: point.N });
+        expect(keys).toEqual(full.keys.slice(0, point.N));
+        expect(values).toEqual(full.values.slice(0, point.N));
+        expect(aggregate.meanMSE).toBe(point.meanMSE);
+        expect(aggregate.meanCosine).toBe(point.meanCosine);
+      }
+      if (rule === 'delta') expect(sweep[11].meanMSE).toBeCloseTo(0.1479843691143317, 12);
+    });
+  }
+});
+
+for (const d of [4, 8, 16, 32]) {
+  it(`matches the CSV at dimension ${d} across boundary inputs`, () => {
+    for (const [seed, rho] of [[0, 0], [42, 0.9]]) {
+      for (const rule of ['hebbian', 'delta'] as const) {
+        const sweep = runErrorVsNSweep(seed, d, rho, rule, 64);
+        for (const N of [1, 12, 63, 64]) {
+          const { aggregate } = runExperiment({ seed, d, N, rho, rule });
+          expect(aggregate.meanMSE).toBe(sweep[N - 1].meanMSE);
+          expect(aggregate.meanCosine).toBe(sweep[N - 1].meanCosine);
+        }
+      }
+    }
+  });
+}

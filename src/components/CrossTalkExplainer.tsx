@@ -23,7 +23,6 @@ function formatVectorSlice(vec: number[] | undefined, maxElements = 4): string {
 export function CrossTalkExplainer({
   decomposition,
   queryIndex,
-  d,
   rule,
 }: CrossTalkExplainerProps) {
   const isHebbian = rule.toLowerCase() === 'hebbian';

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { generateKeys, generateValues, meanPairwiseCosine } from '../src/lib/generators';
 import { mulberry32 } from '../src/lib/random';
-import { norm, dot } from '../src/lib/vector';
+import { norm } from '../src/lib/vector';
 
 describe('generateKeys', () => {
   it('produces the correct number of keys', () => {

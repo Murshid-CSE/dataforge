@@ -113,8 +113,8 @@ export function RetrievalPanel({
   return (
     <div className="glass-card rounded-2xl border border-border/80 p-5 sm:p-6 flex flex-col gap-5 shadow-lg">
       {/* 1. Header with Query Selector & Story/Expert Toggle */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border/70 pb-4">
-        <div className="flex items-center gap-3">
+      <div className="flex flex-wrap flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border/70 pb-4">
+        <div className="flex flex-wrap items-center gap-3">
           <label
             htmlFor="query-association-select"
             className="text-sm font-semibold text-foreground whitespace-nowrap flex items-center gap-1.5"
@@ -125,7 +125,7 @@ export function RetrievalPanel({
             id="query-association-select"
             value={queryIndex}
             onChange={(e) => onQueryChange(Number(e.target.value))}
-            className="bg-surface text-foreground border border-border rounded-lg px-3 py-1.5 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-accent cursor-pointer transition shadow-sm"
+            className="max-w-full bg-surface text-foreground border border-border rounded-lg px-3 py-1.5 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-accent cursor-pointer transition shadow-sm"
             aria-label="Select query association"
           >
             {Array.from({ length: Math.max(1, N) }, (_, i) => (
@@ -137,7 +137,7 @@ export function RetrievalPanel({
         </div>
 
         {/* View Mode Mini Switcher & Association counter label */}
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <div className="flex items-center bg-surface p-0.5 rounded-lg border border-border text-[11px]">
             <button
               type="button"
@@ -297,7 +297,7 @@ export function RetrievalPanel({
           </div>
 
           {/* Intuitive Smudge Explainer Banner */}
-          <div className="bg-surface-2/40 rounded-xl p-3 border border-border/70 flex items-center justify-between text-xs text-muted gap-3">
+          <div className="bg-surface-2/40 rounded-xl p-3 border border-border/70 flex flex-wrap items-center justify-between text-xs text-muted gap-3">
             <span className="flex items-center gap-2">
               <span>💡</span>
                 Want to see the raw linear algebra coordinates (v, v̂, and error difference)?

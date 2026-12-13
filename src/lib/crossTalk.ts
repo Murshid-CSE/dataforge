@@ -17,7 +17,7 @@
  * to make the interference mechanism visible to the learner.
  */
 
-import { dot, scale, add, zeros, subtract } from './vector';
+import { dot, scale, add, zeros } from './vector';
 
 /** A single cross-talk contribution from one other stored association. */
 export interface CrossTalkTerm {

@@ -20,6 +20,22 @@ import { aggregateQuality, type AggregateQuality } from './metrics';
 import { decomposeCrossTalk, type CrossTalkDecomposition } from './crossTalk';
 import { createExactKVStore, exactRetrieveByIndex } from './exactKVReference';
 
+// The original exported sweep drew all 64 keys before drawing any values.
+// Keep that stream boundary fixed even for short sweeps and single runs.
+export const SWEEP_MAX_N = 64;
+
+function sample(seed: number, d: number, rho: number, count: number) {
+  if (!Number.isInteger(count) || count < 1 || count > SWEEP_MAX_N) {
+    throw new RangeError('Association count must be between 1 and 64');
+  }
+  if (!Number.isInteger(d) || d < 1 || !Number.isFinite(rho) || !Number.isSafeInteger(seed)) {
+    throw new RangeError('Invalid experiment parameters');
+  }
+  const rng = mulberry32(seed);
+  const keys = generateKeys(SWEEP_MAX_N, d, rho, rng).slice(0, count);
+  return { keys, values: generateValues(count, d, rng) };
+}
+
 /** Configuration for a single experiment. */
 export interface ExperimentConfig {
   seed: number;
@@ -61,12 +77,7 @@ export interface ExperimentResult {
 export function runExperiment(config: ExperimentConfig): ExperimentResult {
   const { seed, d, N, rho, rule, beta = 1.0, selectedQueryIndex = 0 } = config;
 
-  // Create deterministic PRNG
-  const rng = mulberry32(seed);
-
-  // Generate data
-  const keys = generateKeys(N, d, rho, rng);
-  const values = generateValues(N, d, rng);
+  const { keys, values } = sample(seed, d, rho, N);
 
   // Build memory
   const M = buildMemory(keys, values, rule, beta);
@@ -93,7 +104,7 @@ export function runExperiment(config: ExperimentConfig): ExperimentResult {
   }
 
   // Cross-talk decomposition for selected query
-  const safeQueryIndex = Math.min(selectedQueryIndex, N - 1);
+  const safeQueryIndex = Number.isInteger(selectedQueryIndex) ? Math.max(0, Math.min(selectedQueryIndex, N - 1)) : 0;
   const crossTalkDecomposition = decomposeCrossTalk(
     keys,
     values,
@@ -143,9 +154,7 @@ export function runErrorVsNSweep(
   // Generate deterministic maximum-length sequence of keys and values.
   // Each N is an exact prefix of this sequence, ensuring strict causality:
   // adding the (n+1)-th association preserves all previous (k_i, v_i) pairs exactly.
-  const rng = mulberry32(seed);
-  const maxKeys = generateKeys(maxN, d, rho, rng);
-  const maxValues = generateValues(maxN, d, rng);
+  const { keys: maxKeys, values: maxValues } = sample(seed, d, rho, maxN);
 
   let memory = zeroMatrix(d, d);
   for (let n = 1; n <= maxN; n++) {

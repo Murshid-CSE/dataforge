@@ -86,6 +86,15 @@ export function buildMemory(
   rule: UpdateRule,
   beta: number = 1.0
 ): number[][] {
+  if (!keys.length || keys.length !== values.length) {
+    throw new RangeError('Expected a nonempty sequence of key/value pairs');
+  }
+  for (const vectors of [keys, values]) {
+    const size = vectors[0].length;
+    if (!size || vectors.some(v => v.length !== size || !v.every(Number.isFinite))) {
+      throw new RangeError('Expected finite vectors of consistent dimensions');
+    }
+  }
   const dv = values[0].length;
   const dk = keys[0].length;
   let M = zeroMatrix(dv, dk);

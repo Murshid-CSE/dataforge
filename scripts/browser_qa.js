@@ -176,7 +176,6 @@ async function runQA() {
   const hasTarget = crossTalkSection.includes('TARGET CONTRIBUTION');
   const hasCrossTalk = crossTalkSection.includes('CROSS-TALK');
   const hasRetrieved = crossTalkSection.includes('RETRIEVED VECTOR');
-  const hasEquation = crossTalkSection.includes('v_j');
   const crossTalkStatus = hasTarget && hasCrossTalk && hasRetrieved;
   results.crossTalk = {
     hasTarget,

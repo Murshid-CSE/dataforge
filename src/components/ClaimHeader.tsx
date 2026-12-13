@@ -17,7 +17,6 @@ export interface ClaimHeaderProps {
  */
 export function ClaimHeader({
   className = '',
-  activeMode = 'explore',
   onModeChange,
   activeTab = 'playground',
   onTabChange,
@@ -88,7 +87,7 @@ export function ClaimHeader({
                       ? 'bg-accent text-white font-semibold shadow'
                       : 'text-muted hover:text-foreground'
                   }`}
-                  aria-label="Switch to Story Mode"
+                  aria-pressed={viewMode === 'story'}
                 >
                   <span>🎓 Visual / Story</span>
                 </button>
@@ -100,7 +99,7 @@ export function ClaimHeader({
                       ? 'bg-accent text-white font-semibold shadow'
                       : 'text-muted hover:text-foreground'
                   }`}
-                  aria-label="Switch to Math Mode"
+                  aria-pressed={viewMode === 'expert'}
                 >
                   <span>🔬 Expert / Math</span>
                 </button>
@@ -141,7 +140,7 @@ export function ClaimHeader({
                 <span>{tab.label}</span>
                 <span
                   className={`text-[10px] font-mono px-1.5 py-0.5 rounded uppercase ${
-                    isActive ? 'bg-white/20 text-white' : 'bg-surface text-muted border border-border/50'
+                    isActive ? 'bg-blue-900 text-white' : 'bg-surface text-muted border border-border/50'
                   }`}
                 >
                   {tab.badge}
@@ -158,9 +157,9 @@ export function ClaimHeader({
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <span className="text-base">💡</span>
-              <h3 className="text-sm font-bold text-foreground">
+              <h2 className="text-sm font-bold text-foreground">
                 How It Works: The Chalkboard vs. The Infinite Filing Cabinet
-              </h3>
+              </h2>
             </div>
             <span className="text-[11px] font-mono text-accent uppercase tracking-wider font-semibold">
               30-Second Intuition

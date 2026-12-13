@@ -189,7 +189,6 @@ export function ControlPanel({
               type="button"
               onClick={() => onRuleChange('hebbian')}
               aria-pressed={rule === 'hebbian'}
-              aria-label="Hebbian update rule"
               className={`flex-1 py-2 px-3 rounded-lg text-xs font-semibold transition flex flex-col items-center gap-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                 rule === 'hebbian'
                   ? 'bg-accent text-white shadow-md'
@@ -203,7 +202,6 @@ export function ControlPanel({
               type="button"
               onClick={() => onRuleChange('delta')}
               aria-pressed={rule === 'delta'}
-              aria-label="Delta update rule"
               className={`flex-1 py-2 px-3 rounded-lg text-xs font-semibold transition flex flex-col items-center gap-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                 rule === 'delta'
                   ? 'bg-accent text-white shadow-md'

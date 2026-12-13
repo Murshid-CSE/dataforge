@@ -44,7 +44,6 @@ export function PresetBar({
             type="button"
             onClick={() => onPresetSelect(preset)}
             aria-pressed={isActive}
-            aria-label={`Preset ${preset.id}: ${preset.label}. ${preset.description}`}
             className={`group relative flex flex-col justify-between rounded-xl p-4 transition-all duration-200 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
               isActive
                 ? `bg-gradient-to-br ${meta.activeGlow} border-2 border-accent text-foreground shadow-lg shadow-accent/10 scale-[1.02]`
