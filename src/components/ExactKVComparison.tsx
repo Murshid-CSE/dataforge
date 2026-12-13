@@ -60,7 +60,7 @@ export function ExactKVComparison({
             Fixed Associative State vs Exact KV Reference
           </h3>
           <p className="text-xs text-muted mt-0.5">
-            Comparing retrieval fidelity for Query #{queryIndex}
+            Query #{queryIndex}. The reference reads the stored value by its known index. It performs no similarity search.
           </p>
         </div>
         <span className="text-xs font-mono text-muted bg-surface-2 px-2.5 py-1 rounded border border-border">

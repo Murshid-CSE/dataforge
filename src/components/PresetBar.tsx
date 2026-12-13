@@ -30,7 +30,7 @@ export function PresetBar({
         
         // Contextual preset icons and color highlights
         const presetMeta: Record<string, { icon: string; tag: string; activeGlow: string; borderAccent: string }> = {
-          A: { icon: '💎', tag: '100% Crisp', activeGlow: 'from-emerald-500/20 to-surface-2', borderAccent: 'border-emerald-500/40' },
+          A: { icon: '💎', tag: 'Low load', activeGlow: 'from-emerald-500/20 to-surface-2', borderAccent: 'border-emerald-500/40' },
           B: { icon: '📦', tag: 'High Pressure', activeGlow: 'from-amber-500/20 to-surface-2', borderAccent: 'border-amber-500/40' },
           C: { icon: '🌫️', tag: 'Severe Smudge', activeGlow: 'from-rose-500/20 to-surface-2', borderAccent: 'border-rose-500/40' },
           D: { icon: '✏️', tag: 'Smart Eraser', activeGlow: 'from-blue-500/20 to-surface-2', borderAccent: 'border-blue-500/40' },
