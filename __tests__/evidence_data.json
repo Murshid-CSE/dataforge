@@ -6,8 +6,8 @@
     "rho": 0,
     "rule": "hebbian",
     "measuredMeanKeyCosine": 0.32686166531632127,
-    "meanCosine": 0.8473475612276894,
-    "meanMSE": 0.02707790290396192
+    "meanCosine": 0.8426974312799786,
+    "meanMSE": 0.024926036843166268
   },
   "test2": {
     "seed": 42,
@@ -17,14 +17,14 @@
     "lowOverlap": {
       "configuredRho": 0.1,
       "measuredKeyOverlap": 0.26902476581983037,
-      "meanCosine": 0.6783277475557745,
-      "meanMSE": 0.15630775750353362
+      "meanCosine": 0.71531412044019,
+      "meanMSE": 0.1492449913587686
     },
     "highOverlap": {
       "configuredRho": 0.8,
       "measuredKeyOverlap": 0.8031070429110583,
-      "meanCosine": 0.360714779673965,
-      "meanMSE": 1.0889771555899175
+      "meanCosine": 0.33276068243237095,
+      "meanMSE": 0.7343965676516483
     }
   },
   "test3": {
@@ -36,44 +36,44 @@
       {
         "N": 2,
         "measuredKeyOverlap": 0.24561125706776774,
-        "meanCosine": 0.9832505442855757,
-        "meanMSE": 0.007540611199801142
+        "meanCosine": 0.9723891983474806,
+        "meanMSE": 0.007540611199801138
       },
       {
         "N": 4,
         "measuredKeyOverlap": 0.3862172646638415,
-        "meanCosine": 0.8094991028647498,
-        "meanMSE": 0.04823444681060467
+        "meanCosine": 0.8063305362592531,
+        "meanMSE": 0.05450885076170275
       },
       {
         "N": 8,
         "measuredKeyOverlap": 0.3298136647098752,
-        "meanCosine": 0.7411173601780072,
-        "meanMSE": 0.11705247421087778
+        "meanCosine": 0.7505779310829622,
+        "meanMSE": 0.11626971452112701
       },
       {
         "N": 16,
         "measuredKeyOverlap": 0.28983703129395383,
-        "meanCosine": 0.6726284089331748,
-        "meanMSE": 0.25754704036691567
+        "meanCosine": 0.661136216611629,
+        "meanMSE": 0.24493622819269834
       },
       {
         "N": 24,
         "measuredKeyOverlap": 0.2944198675996896,
-        "meanCosine": 0.5237343575283838,
-        "meanMSE": 0.4293479335636528
+        "meanCosine": 0.613229334578716,
+        "meanMSE": 0.5162440226741457
       },
       {
         "N": 32,
         "measuredKeyOverlap": 0.2968666561224644,
-        "meanCosine": 0.463167679883125,
-        "meanMSE": 0.39413547473216193
+        "meanCosine": 0.5581446913184588,
+        "meanMSE": 0.7995153171476767
       },
       {
         "N": 48,
         "measuredKeyOverlap": 0.32166808336392305,
-        "meanCosine": 0.35806051761816365,
-        "meanMSE": 0.971792106012602
+        "meanCosine": 0.3960364887234394,
+        "meanMSE": 1.0744462729926678
       },
       {
         "N": 64,
@@ -89,26 +89,26 @@
     "N": 16,
     "rho": 0.3,
     "hebbian": {
-      "meanCosine": 0.6218872386144123,
-      "meanMSE": 0.27280497401606996
+      "meanCosine": 0.6079909200584581,
+      "meanMSE": 0.28943455905205334
     },
     "delta": {
       "beta": 1,
-      "meanCosine": 0.5883782208923811,
-      "meanMSE": 0.09521579857130852
+      "meanCosine": 0.6276433507737973,
+      "meanMSE": 0.09049588763474546
     }
   },
   "test5": {
-    "run1MSE": 0.09861888707202518,
-    "run2MSE": 0.09861888707202518,
+    "run1MSE": 0.06805464980085582,
+    "run2MSE": 0.06805464980085582,
     "isIdenticalBitForBit": true
   },
   "crossTalkExactness": {
     "queryIndex": 2,
     "targetNorm": 1,
-    "crossTalkNorm": 1.2709664778906422,
-    "retrievedNorm": 1.079643344219302,
-    "maxAbsoluteElementDifference": 1.249000902703301e-16,
+    "crossTalkNorm": 0.8631010685591549,
+    "retrievedNorm": 0.9340690293766583,
+    "maxAbsoluteElementDifference": 2.220446049250313e-16,
     "isExactToMachinePrecision": true
   }
 }

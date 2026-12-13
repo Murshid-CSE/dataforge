@@ -30,7 +30,7 @@ export function PresetBar({
         
         // Contextual preset icons and color highlights
         const presetMeta: Record<string, { icon: string; tag: string; activeGlow: string; borderAccent: string }> = {
-          A: { icon: '💎', tag: '100% Crisp', activeGlow: 'from-emerald-500/20 to-surface-2', borderAccent: 'border-emerald-500/40' },
+          A: { icon: '💎', tag: 'Low load', activeGlow: 'from-emerald-500/20 to-surface-2', borderAccent: 'border-emerald-500/40' },
           B: { icon: '📦', tag: 'High Pressure', activeGlow: 'from-amber-500/20 to-surface-2', borderAccent: 'border-amber-500/40' },
           C: { icon: '🌫️', tag: 'Severe Smudge', activeGlow: 'from-rose-500/20 to-surface-2', borderAccent: 'border-rose-500/40' },
           D: { icon: '✏️', tag: 'Smart Eraser', activeGlow: 'from-blue-500/20 to-surface-2', borderAccent: 'border-blue-500/40' },
@@ -44,7 +44,6 @@ export function PresetBar({
             type="button"
             onClick={() => onPresetSelect(preset)}
             aria-pressed={isActive}
-            aria-label={`Preset ${preset.id}: ${preset.label}. ${preset.description}`}
             className={`group relative flex flex-col justify-between rounded-xl p-4 transition-all duration-200 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
               isActive
                 ? `bg-gradient-to-br ${meta.activeGlow} border-2 border-accent text-foreground shadow-lg shadow-accent/10 scale-[1.02]`

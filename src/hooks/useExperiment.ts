@@ -4,6 +4,7 @@ import { useState, useMemo, useCallback } from 'react';
 import {
   runExperiment,
   runErrorVsNSweep,
+  SWEEP_MAX_N,
   type ExperimentConfig,
   type ExperimentResult,
   type SweepPoint,
@@ -89,10 +90,10 @@ export interface ExperimentState {
 }
 
 const DEFAULT_SEED = 42;
-const SWEEP_MAX_N = 64;
+
 
 export function parseExperiment(params: URLSearchParams) {
-  if (params.get('experiment') !== '1') return null;
+  if ((params.has('dataset') && params.get('dataset') !== '2') || params.get('experiment') !== '1') return null;
     const numeric = (name: string) => {
       const raw = params.get(name);
       return raw?.trim() ? Number(raw) : NaN;
@@ -101,7 +102,7 @@ export function parseExperiment(params: URLSearchParams) {
       ['d', 'N', 'rho', 'seed', 'query'].map(numeric);
     const initialRule = params.get('rule');
     if (![4, 8, 16, 32].includes(dimension) || !Number.isInteger(count)
-      || count < 1 || count > 64 || !(overlap >= 0 && overlap <= 0.9)
+      || count < 1 || count > SWEEP_MAX_N || !(overlap >= 0 && overlap <= 0.9)
       || !Number.isSafeInteger(initialSeed) || !Number.isInteger(query)
       || query < 0 || query >= count || (initialRule !== 'delta' && initialRule !== 'hebbian')) return null;
     return { dimension, count, overlap, initialSeed, query, initialRule } as const;
@@ -161,6 +162,7 @@ export function useExperiment(initial: ReturnType<typeof parseExperiment> = null
 
   const setN = useCallback((val: number) => {
     setNState(val);
+    setSelectedQueryIndex(index => Math.min(index, val - 1));
     setActivePreset(null);
   }, []);
 

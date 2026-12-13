@@ -10,8 +10,6 @@ import {
   addMatrix,
   cosineSimilarity,
   mse,
-  norm,
-  zeros,
   zeroMatrix,
 } from '../src/lib/vector';
 

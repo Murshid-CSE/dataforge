@@ -5,7 +5,7 @@ import {
   retrieve,
   buildMemory,
 } from '../src/lib/associativeMemory';
-import { zeroMatrix, cosineSimilarity, norm } from '../src/lib/vector';
+import { zeroMatrix, cosineSimilarity } from '../src/lib/vector';
 
 describe('hebbianWrite', () => {
   it('writes v k^T into a zero matrix', () => {
@@ -188,4 +188,11 @@ describe('buildMemory', () => {
       expect(retrieved[i]).toBeCloseTo(values[0][i], 10);
     }
   });
+});
+
+it('rejects invalid pair counts, ragged rows and non-finite values', () => {
+  expect(() => buildMemory([], [], 'delta')).toThrow(RangeError);
+  expect(() => buildMemory([[1]], [], 'hebbian')).toThrow(RangeError);
+  expect(() => buildMemory([[1], [2, 3]], [[1], [2]], 'delta')).toThrow(RangeError);
+  expect(() => buildMemory([[1]], [[NaN]], 'hebbian')).toThrow(RangeError);
 });

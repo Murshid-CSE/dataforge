@@ -169,7 +169,7 @@ export function MemoryHeatmap({
       </div>
 
       {/* SVG Heatmap */}
-      <div className="flex items-center justify-center overflow-x-auto py-2">
+      <div role="region" aria-label="Memory matrix" tabIndex={0} className="flex items-center justify-center-safe overflow-x-auto py-2">
         <svg
           role="img"
           aria-label={`Memory state matrix heatmap of size ${d} by ${d}`}

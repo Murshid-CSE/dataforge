@@ -11,9 +11,6 @@ function renderMath(tex, displayMode = false) {
 }
 
 // 1. Equations rendered via KaTeX
-const eqState = renderMath('k_t, v_t \\in \\mathbb{R}^d, \\quad M_t \\in \\mathbb{R}^{d \\times d}', false);
-const eqHebbian = renderMath('M_t = M_{t-1} + v_t k_t^\\top', false);
-const eqRetrieval = renderMath('\\hat{v} = M_t q', false);
 const eqDecomposition = renderMath('\\hat{v}_j = M k_j = v_j + \\sum_{i \\neq j} v_i (k_i^\\top k_j)', true);
 const eqKeyNorm = renderMath('k_i = \\text{normalize}(\\sqrt{\\rho}\\,s + \\sqrt{1-\\rho}\\,r_i)', false);
 

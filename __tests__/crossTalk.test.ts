@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { decomposeCrossTalk, crossTalkRatio } from '../src/lib/crossTalk';
 import { buildMemory, retrieve } from '../src/lib/associativeMemory';
-import { cosineSimilarity, norm, add } from '../src/lib/vector';
+import { add } from '../src/lib/vector';
 
 describe('decomposeCrossTalk', () => {
   it('shows zero cross-talk for orthogonal keys', () => {

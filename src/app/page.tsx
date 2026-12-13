@@ -30,6 +30,8 @@ function ExperimentFromUrl() {
 }
 
 function Lab({ search }: { search: string }) {
+  const params = new URLSearchParams(search);
+  const initial = parseExperiment(params);
   const [activeTab, setActiveTab] = useState<LabTab>('playground');
   const [activeMode, setActiveMode] = useState<'explore' | 'stress-test'>('explore');
   const [viewMode, setViewMode] = useState<'story' | 'expert'>('story');
@@ -53,7 +55,7 @@ function Lab({ search }: { search: string }) {
     setSelectedQueryIndex,
     setSeed,
     applyPreset,
-  } = useExperiment(parseExperiment(new URLSearchParams(search)));
+  } = useExperiment(initial);
 
   const currentQueryDetail =
     result.queryDetails[selectedQueryIndex] ?? result.queryDetails[0];
@@ -84,6 +86,12 @@ function Lab({ search }: { search: string }) {
   return (
     <main className="min-h-screen bg-background text-foreground py-6 sm:py-8 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto space-y-6 sm:space-y-8">
+        {params.has('experiment') && !initial && (
+          <p role="alert">Invalid experiment link. Showing default settings. Check the seed, dimension, count, overlap, rule and query.</p>
+        )}
+        {initial && !params.has('dataset') && (
+          <p role="status">Legacy link. Dataset 2 preserves the original CSV samples and corrects single-run scores to match them.</p>
+        )}
         {/* 1. Header with Tab Navigation, Metaphor Banner, and Mode Switchers */}
         <ClaimHeader
           activeMode={activeMode}
@@ -126,7 +134,7 @@ function Lab({ search }: { search: string }) {
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <div className="flex items-center gap-2">
               <span className="text-muted">Live Clarity:</span>
               <span
@@ -143,7 +151,7 @@ function Lab({ search }: { search: string }) {
             </div>
 
             <a
-              href={`?experiment=1&seed=${seed}&d=${d}&N=${N}&rho=${rho}&rule=${rule}&query=${selectedQueryIndex}`}
+              href={`?experiment=1&seed=${seed}&d=${d}&N=${N}&rho=${rho}&rule=${rule}&query=${selectedQueryIndex}&dataset=2`}
               className="rounded-lg border border-border px-2.5 py-1 hover:border-accent"
             >
               Shareable experiment link
@@ -151,9 +159,9 @@ function Lab({ search }: { search: string }) {
             <a
               download={`memory-sweep-${rule}-seed-${seed}.csv`}
               href={`data:text/csv;charset=utf-8,${encodeURIComponent([
-                'seed,dimension,rho,rule,N,mean_cosine,mean_mse,mean_absolute_pairwise_cosine',
+                'seed,dimension,rho,rule,N,mean_cosine,mean_mse,mean_absolute_pairwise_cosine,dataset',
                 ...sweepData.map(point => [seed, d, rho, rule, point.N, point.meanCosine,
-                  point.meanMSE, point.measuredPairwiseCosine].join(',')),
+                  point.meanMSE, point.measuredPairwiseCosine, 2].join(',')),
               ].join('\r\n'))}`}
               className="rounded-lg border border-border px-2.5 py-1 hover:border-accent"
             >
