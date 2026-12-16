@@ -228,7 +228,10 @@ export function ControlPanel({
             id="seed-input"
             type="number"
             value={seed}
-            onChange={(e) => onSeedChange(Number(e.target.value) || 0)}
+            onChange={(e) => {
+              const next = Number(e.target.value);
+              if (Number.isSafeInteger(next)) onSeedChange(next);
+            }}
             aria-label="PRNG Seed"
             className="w-20 bg-surface-2 border border-border rounded px-2.5 py-1 text-xs font-mono text-foreground focus:outline-none focus:ring-1 focus:ring-accent"
           />

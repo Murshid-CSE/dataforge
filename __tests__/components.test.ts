@@ -236,7 +236,9 @@ describe('Component rendering tests', () => {
       const element = React.createElement(ScenarioMode);
       const html = renderToString(element);
 
-      expect(html).toContain('Stress-Test Bounded AI Memory Before You Ship It');
+      expect(html).toContain('Which facts can the model recall?');
+      expect(html).toContain('Share this scenario');
+      expect(html).toContain('dataset=2&amp;scenario=ai-agent');
       expect(html).toContain('AI Agent Memory');
       expect(html).toContain('Customer Support Context');
       expect(html).toContain('IoT Device &amp; Sensor Stream');

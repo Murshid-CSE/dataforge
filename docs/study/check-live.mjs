@@ -23,6 +23,15 @@ async function checkDeployment() {
     const fresh=await browser.newPage();await fresh.goto(new URL(await share.getAttribute('href'),base).href);
     assert.equal(await fresh.getByRole('link',{name:'Download sweep CSV'}).getAttribute('href'),csv);
     await page.goto(base+path.replace('N=12','N=9999999'));await page.getByRole('alert').filter({hasText:'Invalid experiment link'}).waitFor();assert.match(await share.getAttribute('href'),/seed=42&d=16&N=4/);
+    const scenario = path + '&scenario=ai-agent';
+    await page.goto(base + scenario);
+    const scenarioLink = page.getByRole('link', {name:'Share this scenario'});
+    assert.equal(await scenarioLink.getAttribute('href'), scenario);
+    await page.getByLabel('Scenario seed').fill('81');
+    const updated = await scenarioLink.getAttribute('href');
+    await fresh.goto(new URL(updated, base).href);
+    assert.equal(await fresh.getByLabel('Scenario seed').inputValue(), '81');
+    assert.equal(await fresh.getByRole('link', {name:'Share this scenario'}).getAttribute('href'), updated);
     console.log('Restored six experiment settings, reproduced identical 64-row CSV in a fresh browser context, and rejected out-of-range URL.');
   } finally {
     await browser.close();
