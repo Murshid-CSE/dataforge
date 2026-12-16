@@ -1,5 +1,7 @@
 # Memory Design Lab engineering stack
 
+[Start the step-by-step build guide](BUILD-GUIDE.md)
+
 [Open a saved experiment](https://murshid-cse.github.io/dataforge/?experiment=1&seed=73&d=8&N=12&rho=0.7&rule=delta&query=3&dataset=2) · [Source](https://github.com/Murshid-CSE/dataforge)
 
 | Area | Implementation |
