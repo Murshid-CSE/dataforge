@@ -6,25 +6,28 @@ import {
   evaluateScenario,
   type ScenarioDefinition,
 } from '@/lib/scenarios';
+import type { parseExperiment } from '@/hooks/useExperiment';
 import type { UpdateRule } from '@/lib/associativeMemory';
 
 export interface ScenarioModeProps {
   className?: string;
+  scenario?: string;
+  initial?: ReturnType<typeof parseExperiment>;
 }
 
-export function ScenarioMode({ className = '' }: ScenarioModeProps) {
+export function ScenarioMode({ className = '', scenario = 'ai-agent', initial }: ScenarioModeProps) {
   const scenarioKeys = useMemo(() => Object.keys(SCENARIOS), []);
 
-  const [scenarioId, setScenarioId] = useState<string>('ai-agent');
+  const [scenarioId, setScenarioId] = useState<string>(scenario);
   const activeScenario: ScenarioDefinition = SCENARIOS[scenarioId] ?? SCENARIOS['ai-agent'];
 
-  const [d, setD] = useState<number>(activeScenario.defaultD);
-  const [N, setN] = useState<number>(activeScenario.defaultN);
-  const [rho, setRho] = useState<number>(activeScenario.defaultRho);
-  const [rule, setRule] = useState<UpdateRule>(activeScenario.defaultRule);
-  const [seed, setSeed] = useState<number>(42);
+  const [d, setD] = useState<number>(initial?.dimension ?? activeScenario.defaultD);
+  const [N, setN] = useState<number>(initial?.count ?? activeScenario.defaultN);
+  const [rho, setRho] = useState<number>(initial?.overlap ?? activeScenario.defaultRho);
+  const [rule, setRule] = useState<UpdateRule>(initial?.initialRule ?? activeScenario.defaultRule);
+  const [seed, setSeed] = useState<number>(initial?.initialSeed ?? 42);
 
-  const [selectedFactIndex, setSelectedFactIndex] = useState<number>(0);
+  const [selectedFactIndex, setSelectedFactIndex] = useState<number>(initial?.query ?? 0);
 
   // Evaluate the scenario deterministically
   const evaluation = useMemo(() => {
@@ -90,13 +93,20 @@ export function ScenarioMode({ className = '' }: ScenarioModeProps) {
               </span>
             </div>
             <h2 className="text-xl sm:text-2xl font-bold text-foreground mt-1 tracking-tight">
-              Stress-Test Bounded AI Memory Before You Ship It
+              Which facts can the model recall?
             </h2>
             <p className="text-xs sm:text-sm text-muted mt-1">
-              Select a realistic streaming scenario, enforce memory constraints, and observe which facts maintain high retrieval fidelity vs. cross-talk distortion.
+              Pick a scenario and adjust the memory size. Select a fact to see what the model recalls and which facts interfere.
             </p>
           </div>
         </div>
+
+        <a
+          href={`?experiment=1&seed=${seed}&d=${d}&N=${N}&rho=${rho}&rule=${rule}&query=${selectedFactIndex}&dataset=2&scenario=${scenarioId}`}
+          className="inline-flex items-center rounded-lg border border-accent px-3 py-2 text-sm font-semibold text-accent hover:bg-accent/10"
+        >
+          Share this scenario
+        </a>
 
         {/* Scenario Switcher Tabs */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -181,7 +191,11 @@ export function ScenarioMode({ className = '' }: ScenarioModeProps) {
               max={activeScenario.facts.length}
               step={1}
               value={N}
-              onChange={(e) => setN(Number(e.target.value))}
+              onChange={(e) => {
+                const count = Number(e.target.value);
+                setN(count);
+                setSelectedFactIndex(index => Math.min(index, count - 1));
+              }}
               className="w-full accent-accent cursor-pointer"
             />
           </div>
@@ -243,7 +257,12 @@ export function ScenarioMode({ className = '' }: ScenarioModeProps) {
             <input
               type="number"
               value={seed}
-              onChange={(e) => setSeed(Number(e.target.value))}
+              aria-label="Scenario seed"
+              step={1}
+              onChange={(e) => {
+                const next = Number(e.target.value);
+                if (Number.isSafeInteger(next)) setSeed(next);
+              }}
               className="w-20 px-2 py-0.5 rounded bg-surface-2 border border-border font-mono text-xs text-foreground"
             />
           </div>

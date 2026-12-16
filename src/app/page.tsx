@@ -16,6 +16,7 @@ import { BDHLens } from '@/components/BDHLens';
 import { LearningChallenge } from '@/components/LearningChallenge';
 import { Sources } from '@/components/Sources';
 import { Limitations } from '@/components/Limitations';
+import { SCENARIOS } from '@/lib/scenarios';
 import { ScenarioMode } from '@/components/ScenarioMode';
 
 export type LabTab = 'playground' | 'scenarios' | 'math' | 'bdh' | 'sources';
@@ -31,9 +32,14 @@ function ExperimentFromUrl() {
 
 function Lab({ search }: { search: string }) {
   const params = new URLSearchParams(search);
-  const initial = parseExperiment(params);
-  const [activeTab, setActiveTab] = useState<LabTab>('playground');
-  const [activeMode, setActiveMode] = useState<'explore' | 'stress-test'>('explore');
+  const parsed = parseExperiment(params);
+  const scenario = params.get('scenario') ?? '';
+  const validScenario = parsed && Object.hasOwn(SCENARIOS, scenario)
+    && parsed.count >= 4 && parsed.count <= SCENARIOS[scenario].facts.length;
+  const initial = params.has('scenario') && !validScenario ? null : parsed;
+  const scenarioProps = validScenario ? { scenario, initial } : {};
+  const [activeTab, setActiveTab] = useState<LabTab>(validScenario ? 'scenarios' : 'playground');
+  const [activeMode, setActiveMode] = useState<'explore' | 'stress-test'>(validScenario ? 'stress-test' : 'explore');
   const [viewMode, setViewMode] = useState<'story' | 'expert'>('story');
   const [unifiedView, setUnifiedView] = useState<boolean>(false);
 
@@ -70,6 +76,7 @@ function Lab({ search }: { search: string }) {
 
   const handleTabSelect = (tab: string) => {
     const nextTab = tab as LabTab;
+    setUnifiedView(false);
     setActiveTab(nextTab);
     if (nextTab === 'scenarios') {
       setActiveMode('stress-test');
@@ -87,7 +94,7 @@ function Lab({ search }: { search: string }) {
     <main className="min-h-screen bg-background text-foreground py-6 sm:py-8 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto space-y-6 sm:space-y-8">
         {params.has('experiment') && !initial && (
-          <p role="alert">Invalid experiment link. Showing default settings. Check the seed, dimension, count, overlap, rule and query.</p>
+          <p role="alert">Invalid experiment link. Showing default settings. Check the scenario, dataset, seed, dimension, count, overlap, rule and query.</p>
         )}
         {initial && !params.has('dataset') && (
           <p role="status">Legacy link. Dataset 2 preserves the original CSV samples and corrects single-run scores to match them.</p>
@@ -103,6 +110,7 @@ function Lab({ search }: { search: string }) {
         />
 
         {/* 2. Floating Quick Status & Metrics HUD */}
+        {(activeTab !== 'scenarios' || unifiedView) && (
         <div className="glass-panel rounded-2xl p-3 sm:p-4 border border-border/80 shadow-md flex flex-wrap items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-3 sm:gap-4 flex-wrap">
             <div className="flex items-center gap-1.5">
@@ -177,6 +185,12 @@ function Lab({ search }: { search: string }) {
           </div>
         </div>
 
+        )}
+        {activeTab === 'scenarios' && !unifiedView && (
+          <button type="button" className="text-sm text-accent underline" onClick={() => setUnifiedView(true)}>
+            Show all sections
+          </button>
+        )}
         {/* 3. DYNAMIC TAB CONTENT */}
         {unifiedView ? (
           /* UNIFIED VIEW: All sections rendered sequentially */
@@ -235,7 +249,7 @@ function Lab({ search }: { search: string }) {
               <h2 className="text-lg font-bold text-foreground flex items-center gap-2">
                 <span>⚡</span> Real-World Production Scenarios
               </h2>
-              <ScenarioMode />
+              <ScenarioMode {...scenarioProps} />
             </div>
 
             {/* Tab 3 Content */}
@@ -403,7 +417,7 @@ function Lab({ search }: { search: string }) {
             {/* TAB 2: REAL PRODUCTION SCENARIOS */}
             {activeTab === 'scenarios' && (
               <div className="space-y-6">
-                <ScenarioMode />
+                <ScenarioMode {...scenarioProps} />
                 
                 <div className="glass-card rounded-xl p-4 border border-border/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
                   <div className="flex items-center gap-2 text-foreground/90">
